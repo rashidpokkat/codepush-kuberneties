@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: codepush-config
+  namespace: codepush
+data:
+  # Public URL of your CodePush server (must match Ingress host).
+  SERVER_URL: "https://codepush.example.com"
+
+  # Azure Storage account name (key goes in Secret).
+  AZURE_STORAGE_ACCOUNT: "staticstoragehubrep"
+
+  # Optional: Azure Cache for Redis (recommended for install metrics).
+  # REDIS_HOST: "your-redis.redis.cache.windows.net"
+  # REDIS_PORT: "6380"
+
+  LOGGING: "true"
+  ENABLE_ACCOUNT_REGISTRATION: "true"
+  UPLOAD_SIZE_LIMIT_MB: "200"
+  ENABLE_PACKAGE_DIFFING: "false"
+  DISABLE_ACQUISITION: "false"
+  DISABLE_MANAGEMENT: "false"
